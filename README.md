@@ -2,7 +2,7 @@
 
 **TWO MINDS. ONE PUZZLE BATTLEFIELD.**
 
-A private two-player online block puzzle game built for **Cyril** and **Yayra** —
+A private two-player online block puzzle game 
 500 campaign levels, cross-device duels, daily challenges, endless mode, and a
 shared leaderboard. Installable on Android and iPhone as a PWA.
 
@@ -17,26 +17,8 @@ npm install
 npm run dev          # http://localhost:5173
 ```
 
-Runs in **local mode** (all progress stored on-device via IndexedDB) until
-Supabase is wired up. Everything solo — campaign, endless, daily — works in
-local mode already.
+Runs in **local mode** (all progress stored on-device via IndexedDB)
 
-## Connect Supabase (enables multiplayer, synced progress, leaderboard)
-
-1. Create a project at https://supabase.com (free tier is enough).
-2. Copy `.env.example` → `.env` and paste your **Project URL** and **anon
-   (publishable) key** from Dashboard → Settings → API. Never commit `.env`.
-3. Open Dashboard → SQL Editor and paste the whole of
-   `supabase/migrations/0001_init.sql`, then run it. This creates the schema,
-   Row Level Security policies, triggers and the server-side duel validator.
-4. Dashboard → Authentication → Providers → Email: enable.
-5. Create the two players (Dashboard → Authentication → Add user):
-   - `cyril@duoblocks.app` (Cyril chooses a password)
-   - `yayra@duoblocks.app` (Yayra chooses a password)
-6. Walk the `%supabase%` SQL snippets at the bottom of
-   `docs/SUPABASE-SETUP.md` for the room setup.
-7. Add `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` as **GitHub repo
-   secrets** (Settings → Secrets → Actions) so deploys build with the keys.
 
 Full walkthrough including phone installation (Android + iPhone):
 **docs/SUPABASE-SETUP.md**.
